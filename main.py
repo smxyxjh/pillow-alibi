@@ -1,20 +1,23 @@
-"""Write the pillow's alibi to /output/entry.txt."""
+"""The pillow pleads not guilty."""
 
-import os
+from pathlib import Path
 
-LINE = (
-    "I did not make you late; you held nine rounds of talks "
-    "with the snooze button and I was merely the venue."
-)
+CEILING = 160
+RESULT_PATH = Path("/output/entry.txt")
+LINE = "I did not make you late; you held nine rounds of talks with the snooze button and I was merely the venue."
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+def sanity_check(alibi: str) -> None:
+    assert alibi.strip() == alibi and alibi, "empty or padded alibi"
+    assert len(alibi) <= CEILING, f"alibi longer than {CEILING}"
+
+
+def deliver() -> None:
+    sanity_check(LINE)
+    RESULT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RESULT_PATH.write_text(LINE + "\n", encoding="utf-8")
     print(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    deliver()
